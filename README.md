@@ -14,42 +14,15 @@ an Excellent Poster Presentation Award. [Read the abstract.](https://csis.pace.e
 
 Faculty advisor: Dr. Krishna M. Bathula, Seidenberg School of Computer Science and Information Systems, Pace University
 
-## Notebooks
-
-| Notebook | What it is |
-|---|---|
-| `notebooks/life_expectancy.ipynb` | Revised version. Start here. |
-| `notebooks/life_expectancy_2025_original.ipynb` | The original Fall 2025 version, unchanged |
-
 ## What we did
 
 - **Data:** nine predictors from the World Development Indicators, 2000 onward, countries only. They cover GDP,
   fertility, urbanization, population, CO2, health spending, physicians, drinking water and education.
 - **Models:** OLS, Ridge, LASSO, Elastic Net, Random Forest, and support vector regression (SVR) with an RBF kernel.
+- **Validation:** 5-fold cross-validation that keeps all of a country's years together, so every model is tested on
+  countries it has never seen.
 - **Health efficiency:** we regressed life expectancy on GDP per capita, used the residual as an efficiency score,
   and grouped countries with K-Means.
-
-## Original results (2025)
-
-| Model | Validation MAE (years) | Validation R² |
-|---|---|---|
-| OLS | 2.51 | 0.81 |
-| Ridge | 2.50 | 0.81 |
-| Random Forest | 1.10 | 0.95 |
-| SVR (RBF) | 1.29 | 0.91 |
-
-Random Forest had the lowest validation error. We chose SVR because the gap between its training and validation
-error was smaller. (Our abstract, written earlier, describes Ridge.)
-
-## What changed in the revised version
-
-The original split the data at random by row. Each country has several years of data, so the same country could be in
-both training and validation, which probably makes the scores above too optimistic. The revised notebook:
-
-- keeps all of a country's years on the same side of the split, and shows both kinds of split next to each other
-- averages over five folds instead of using one split
-- scales the features for SVR, which the original did not do
-- downloads the data itself
 
 ## Run it
 
