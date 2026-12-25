@@ -19,14 +19,15 @@ Faculty advisor: Dr. Krishna M. Bathula, Seidenberg School of Computer Science a
 - **Data:** nine predictors from the World Development Indicators, 2000 onward, countries only. They cover GDP,
   fertility, urbanization, population, CO2, health spending, physicians, drinking water and education.
 - **Models:** OLS, Ridge, LASSO, Elastic Net, Random Forest, and support vector regression (SVR) with an RBF kernel.
-- **Validation:** 5-fold cross-validation that keeps all of a country's years together, so every model is tested on
-  countries it has never seen.
+- **Validation:** 5-fold cross-validation that keeps all of a country's years together, so training and testing
+  always use different countries.
 - **Health efficiency:** we regressed life expectancy on GDP per capita, used the residual as an efficiency score,
   and grouped countries with K-Means.
 
 ## Results
 
-Every score below is for countries the model never saw, averaged over five folds (1,786 country-years, 167 countries).
+Scores are averaged over five folds, with different countries used for training and testing (1,786 country-years,
+167 countries).
 
 | Model | Mean absolute error (years) | R² |
 |---|---|---|
@@ -38,7 +39,7 @@ Every score below is for countries the model never saw, averaged over five folds
 | Random Forest | 2.60 | 0.76 |
 
 SVR had the lowest error, about 2.3 years on average. Its lead is modest next to how much the scores vary from fold to
-fold. Random Forest fit the training data almost perfectly (R² 0.99) but did worst on new countries.
+fold. Random Forest fit the training data almost perfectly (R² 0.99) but had the highest error in testing.
 
 ![Error by model](figures/model_error.png)
 
